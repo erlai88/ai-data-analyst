@@ -1,0 +1,15 @@
+﻿services:
+  - type: web
+    name: ai-data-analyst-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.deepseek.com
+      - key: OPENAI_MODEL
+        value: deepseek-v4-flash
+      - key: API_CORS_ORIGINS
+        value: https://your-frontend-domain.vercel.app
